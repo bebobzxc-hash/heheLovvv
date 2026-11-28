@@ -170,8 +170,8 @@
   <!-- 3. PLEADING -->
   <div class="screen" id="screen-plead">
     <div class="card">
-      <div class="art float sadwrap"><img class="photo" data-photo="c" style="object-position:55% 30%" alt=""><span class="badge">🥺</span></div>
-      <h1 class="pink" id="pleadMsg">Why? Honey, think again!! Please!!</h1>
+      <div class="art float sadwrap"><img class="photo" data-photo="c" style="object-position:55% 30%" alt=""><span class="badge"><svg viewBox="0 0 32 29" width="38" height="34" aria-hidden="true"><path fill="#e8457f" d="M23.6 0c-3.4 0-5.7 2.1-7.6 4.7C14.1 2.1 11.8 0 8.4 0 3.6 0 0 3.7 0 8.6c0 7.4 9.2 12.5 16 20.4 6.8-7.9 16-13 16-20.4C32 3.7 28.4 0 23.6 0z"/></svg></span></div>
+      <h1 class="pink" id="pleadMsg">Why? My princess, think again!! Please!!</h1>
       <button class="back" id="backBtn">go back ♡</button>
     </div>
   </div>
@@ -202,12 +202,12 @@ const PHOTO_LETTER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
 const NAME = HER_NAME.trim() || "my love";
 
 const LETTER = [
-  "My Varya, my love, my favorite person in the whole world ♡",
+  "My Varya, my love, the girl of my dreams ♡",
   "I wanted to make something special, because words in a chat feel too small for how much I love you. So I made you this little corner of the internet where it is only about us.",
   "I love your smile, because it can fix my worst day in one second. I love your laugh, because it is the best sound I know. I love your eyes, your voice, and the way you care about people so deeply. (｡•́‿•̀｡)",
-  "I love how you are soft and strong at the same time. I love that I can be completely myself with you, and that you love me anyway.",
-  "I love you when you are happy, and I love you when you are tired. I love you even when you are a little angry with me, because I am still the luckiest person alive to get to hold your hand.",
-  "You are my best friend, my home, my calm, and my little piece of magic. I value you more than I know how to say, and I will never stop trying to show you.",
+  "I love your softness and your strength at the same time. I love that I can be completely myself with you, and that you love me anyway.",
+  "I love you when you laugh, and I love you when you dream. I love you even when you get a little angry with me, because I am still the luckiest person alive to get to hold your hand.",
+  "You are my sunshine, my home, my calm, and my little piece of magic. I value you more than I know how to say, and I will never stop trying to show you.",
   "Thank you for your patience, for your warmth, and for choosing me again and again. I promise to cherish you, to protect your heart, to make you laugh every day, and to love you gently and loudly for as long as you let me.",
   "If the universe is endless, then so is my love for you. ♡ (っ´ω`c)",
   "P.S. I love you, Varya. Yes, again. And I will say it again tomorrow."
@@ -215,7 +215,7 @@ const LETTER = [
 const SIGN = "Yours forever, with all my heart ♥";
 
 const PLEAD = [
-  "Why? Honey, think again!! Please!!",
+  "Why? My princess, think again!! Please!!",
   "Pleeease?? I wrote it with my whole heart... (｡•́︿•̀｡)",
   "Look at this sad little face... you cannot say no to it!",
   "Okay, my heart is officially breaking. Just one tiny click? ( ; ω ; )"
@@ -274,12 +274,12 @@ function bannerSVG() {
 
 /* ---------- decorations ---------- */
 const fx = document.getElementById('fx');
-const deco = ['♥', '💗', '💖', '🍓', '🌸', '✿', '💕'];
+const heartSVG = c => `<svg viewBox="0 0 32 29" width="1em" height="1em" aria-hidden="true" style="display:block"><path fill="${c}" d="${HEART_PATH}"/></svg>`;
 const cols = ['#ff8fb1', '#ffb3cb', '#e8457f', '#ff6f9c'];
 function floater() {
   const f = document.createElement('div');
   f.className = 'fl';
-  f.textContent = deco[Math.floor(Math.random() * deco.length)];
+  f.innerHTML = heartSVG(cols[Math.floor(Math.random() * cols.length)]);
   f.style.left = Math.random() * 100 + 'vw';
   f.style.fontSize = (16 + Math.random() * 26) + 'px';
   f.style.color = cols[Math.floor(Math.random() * cols.length)];
@@ -297,7 +297,7 @@ function burstAt(x, y, n = 8) {
   for (let i = 0; i < n; i++) {
     const b = document.createElement('div');
     b.className = 'bh';
-    b.textContent = ['♥', '💗', '💖', '🍓', '💕'][Math.floor(Math.random() * 5)];
+    b.innerHTML = heartSVG(cols[Math.floor(Math.random() * cols.length)]);
     b.style.left = x + 'px'; b.style.top = y + 'px';
     b.style.fontSize = (16 + Math.random() * 18) + 'px';
     b.style.color = cols[Math.floor(Math.random() * cols.length)];
